@@ -57,6 +57,13 @@ async def test_form(
     assert result["title"] == "https://127.0.0.1:9000/"
     assert result["data"] == MOCK_TEST_CONFIG
     assert result["result"].unique_id == TEST_INSTANCE_ID
+    assert [
+        (subentry.subentry_type, subentry.title, subentry.unique_id)
+        for subentry in result["result"].subentries.values()
+    ] == [
+        (SUBENTRY_TYPE_ENVIRONMENT, "my-environment", "1"),
+        (SUBENTRY_TYPE_ENVIRONMENT, "my-edge-offline", "42"),
+    ]
 
 
 @pytest.mark.parametrize(
@@ -357,7 +364,7 @@ async def test_environment_subentry_flow(
         data=MOCK_TEST_CONFIG,
         unique_id=TEST_INSTANCE_ID,
         version=5,
-        minor_version=2,
+        minor_version=3,
         subentries_data=[
             ConfigSubentryData(
                 data={},
@@ -375,6 +382,9 @@ async def test_environment_subentry_flow(
     )
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "user"
+    assert result["data_schema"].schema[CONF_ENDPOINT_ID].config["options"] == [
+        {"value": "42", "label": "my-edge-offline"}
+    ]
 
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"],
@@ -394,6 +404,7 @@ async def test_environment_subentry_flow(
         (PortainerConnectionError("cannot connect"), "cannot_connect"),
         (PortainerTimeoutError("timeout"), "timeout_connect"),
         (PortainerAuthenticationError("invalid auth"), "invalid_auth"),
+        (Exception("Some other error"), "unknown"),
     ],
 )
 async def test_environment_subentry_flow_exceptions(
@@ -402,14 +413,14 @@ async def test_environment_subentry_flow_exceptions(
     exception: Exception,
     reason: str,
 ) -> None:
-    """Test the environment subentry flow aborts on connection errors."""
+    """Test the environment subentry flow aborts on errors."""
     entry = MockConfigEntry(
         domain=DOMAIN,
         title="Portainer test",
         data=MOCK_TEST_CONFIG,
         unique_id=TEST_INSTANCE_ID,
         version=5,
-        minor_version=2,
+        minor_version=3,
         subentries_data=[
             ConfigSubentryData(
                 data={},
@@ -481,7 +492,7 @@ async def test_environment_subentry_flow_race_condition(
         data=MOCK_TEST_CONFIG,
         unique_id=TEST_INSTANCE_ID,
         version=5,
-        minor_version=2,
+        minor_version=3,
         subentries_data=[
             ConfigSubentryData(
                 data={},
