@@ -765,7 +765,7 @@ bond-async==0.2.1
 bosch-alarm-mode2==0.4.11
 
 # homeassistant.components.bosch_smart_camera
-bosch-shc-camera-client==0.7.0
+bosch-shc-camera-client==0.8.3
 
 # homeassistant.components.bosch_shc
 boschshcpy==0.6.27
@@ -1011,7 +1011,7 @@ enocean-async==0.18.1
 enturclient==0.2.4
 
 # homeassistant.components.environment_canada
-env-canada==0.20.7
+env-canada==0.20.8
 
 # homeassistant.components.season
 ephem==4.1.6
@@ -1219,7 +1219,7 @@ google-genai==2.25.0
 google-health-api==1.1.0
 
 # homeassistant.components.nest
-google-nest-sdm==9.2.1
+google-nest-sdm==9.2.3
 
 # homeassistant.components.google_photos
 google-photos-library-api==0.12.1
@@ -1301,7 +1301,7 @@ ha-xthings-cloud==1.0.5
 habiticalib==0.4.8
 
 # homeassistant.components.bluetooth
-habluetooth==7.2.0
+habluetooth==7.2.1
 
 # homeassistant.components.hanna
 hanna-cloud==0.0.7
@@ -1986,7 +1986,7 @@ plexauth==0.0.6
 plexwebsocket==0.1.0
 
 # homeassistant.components.plugwise
-plugwise==1.17.0
+plugwise==1.17.1
 
 # homeassistant.components.serial_pm
 pmsensor==0.4
@@ -2393,7 +2393,7 @@ pyhomeworks==1.1.2
 pyicloud==2026.11.1
 
 # homeassistant.components.imou
-pyimouapi==1.4.4
+pyimouapi==1.4.5
 
 # homeassistant.components.insteon
 pyinsteon==1.8.1
@@ -3592,7 +3592,7 @@ xiaomi-weather==0.1.0
 xknx==4.1.1
 
 # homeassistant.components.knx
-xknxproject==3.11.1
+xknxproject==3.12.0
 
 # homeassistant.components.fritz
 # homeassistant.components.rest
